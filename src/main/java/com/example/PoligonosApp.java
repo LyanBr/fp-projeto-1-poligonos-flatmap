@@ -7,6 +7,9 @@ import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Polygon;
 import javafx.stage.Stage;
+import java.util.stream.IntStream;
+import java.util.stream.Stream;
+
 
 import java.util.List;
 
@@ -29,29 +32,40 @@ public class PoligonosApp extends Application {
         Pane pane = new Pane();
         Scene scene = new Scene(pane, 800, 600);
 
-        // Criação dos polígonos
-        for (List<Point> pontos : listaPontosPoligonos) {
-            Polygon polygon = new Polygon();
-            pontos.forEach(p -> polygon.getPoints().addAll(p.x(), p.y()));
-            polygon.setFill(Color.GREEN);
-            polygon.setStroke(Color.RED);
-            pane.getChildren().add(polygon);
-        }
+        // Criação dos polígonos agora usando o Stream API
+        listaPontosPoligonos.stream()
+            .map(this::criarPoligono)
+            .forEach(pane.getChildren()::add);
 
-        // Criação das labels para mostrar informações
-        Label labelPerimetros = criarLabel("Perímetros: " + calcularPerimetros(), 500);
-        Label labelTipos = criarLabel("Tipos: " + determinarTiposPoligonos(), 530);
-        pane.getChildren().addAll(labelPerimetros, labelTipos);
+        // Criação das labels para mostrar informações agora usando o Stream API
+        Stream.of(
+            criarLabel("Perímetros: " + perimetros(), 500),
+            criarLabel("Tipos: " + tipoPoligonos(), 530)
+        ).forEach(pane.getChildren()::add);
 
         primaryStage.setTitle("Desenho de Polígonos");
         primaryStage.setScene(scene);
         primaryStage.show();
     }
 
+    private Polygon criarPoligono(List<Point> pontos) {
+        Polygon polygon = new Polygon();
+
+        pontos.forEach(p ->
+            polygon.getPoints().addAll(p.x(), p.y())
+        );
+
+        polygon.setFill(Color.GREEN);
+        polygon.setStroke(Color.RED);
+
+        return polygon;
+    }
+
     private Label criarLabel(String texto, int posY) {
         Label label = new Label(texto);
         label.setLayoutX(10);
         label.setLayoutY(posY);
+
         return label;
     }
 
