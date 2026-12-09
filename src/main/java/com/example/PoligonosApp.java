@@ -69,25 +69,39 @@ public class PoligonosApp extends Application {
         return label;
     }
 
-    // Métodos para calcular perímetros e determinar tipos
-    private List<Double> calcularPerimetros() {
+    // Métodos para calcular perímetros utilizando a stream
+    // /o flatmap vai transformar cada pondo em um fluxo com a distÂncia até o próximo, com o fechamento daquele polígono
+   public List<Double> perimetros() {
         return listaPontosPoligonos.stream()
-            .map(pontos -> {
-                Point primeiroPonto = pontos.get(0);
-                return pontos.stream()
-                    .reduce(primeiroPonto, Point::new)
-                    .distance();
-            })
+            .map(pontos ->
+                IntStream.range(0, pontos.size())
+                    .boxed()
+                    .flatMap(i -> {
+                        Point atual = pontos.get(i);
+
+                        Point proximo = pontos.get(
+                            (i + 1) % pontos.size()
+                        );
+
+                        return Stream.of(new Point(atual, proximo));
+                    })
+                    .mapToDouble(Point::distance)
+                    .sum()
+            )
             .toList();
     }
-
-    private List<String> determinarTiposPoligonos() {
+//Método para identificar o tipo de polígono baseado por quantos lados ele têm
+    public List<String> tipoPoligonos() {
         return listaPontosPoligonos.stream()
             .map(pontos -> switch (pontos.size()) {
                 case 3 -> "Triângulo";
                 case 4 -> "Quadrilátero";
                 case 5 -> "Pentágono";
                 case 6 -> "Hexágono";
+                case 7 -> "Heptágono";
+                case 8 -> "Octógono";
+                case 9 -> "Eneágono";
+                case 10 -> "Decágono";
                 default -> "Polígono";
             })
             .toList();
