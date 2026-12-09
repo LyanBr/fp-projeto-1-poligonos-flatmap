@@ -10,7 +10,7 @@ import javafx.stage.Stage;
 
 import java.util.List;
 
-public class DesenhoPoligonos extends Application {
+public class PoligonosApp extends Application {
     private final List<List<Point>> listaPontosPoligonos = List.of(
         // Definição dos polígonos
         List.of(new Point(50, 50), new Point(150, 50), new Point(150, 150), new Point(50, 150)),  // Quadrado
