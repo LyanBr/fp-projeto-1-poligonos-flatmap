@@ -1,77 +1,113 @@
+
 # Utilizando Stream.flatMap para processar uma lista de pontos de vários polígonos
 
-Este projeto implementa uma aplicação desktop multiplataforma utilizando a biblioteca [OpenJFX](https://openjfx.io) de Java e desenha polígonos na tela.
-O objeto do projeto não é ensinar a usar o JavaFX, mas sim treinar o uso de `Stream.flatMap` para processar uma lista de pontos de vários polígonos usando programação funcional.
+Este projeto implementa uma aplicação desktop multiplataforma utilizando a biblioteca [OpenJFX](https://openjfx.io) de Java para desenhar e apresentar informações sobre diferentes polígonos.
 
-Assim, você pode ignorar todo o código da aplicação e focar apenas nos atributos e nos métodos que possuem um comentário `TODO`, que são os 2 últimos métodos na classe [PoligonosApp](src/main/java/com/example/PoligonosApp.java).
+O principal objetivo do projeto é treinar o uso de `Stream.flatMap` para processar uma lista de pontos pertencentes a vários polígonos, utilizando conceitos de programação funcional em Java.
 
-## 1. Como usar o projeto para executar as atividades a serem propostas abaixo
+## 1. Como utilizar o projeto
 
-Você deve criar uma cópia deste repositório clicando no botão "Fork" no canto superior direito da página.
+Para utilizar o projeto, crie uma cópia deste repositório clicando no botão **Fork**, localizado no canto superior direito da página.
 
 **O botão só aparece se você estiver logado no GitHub.**
 
-## 2. Pré-requisitos para rodar o projeto
+## 2. Pré-requisitos
 
-Você precisa ter o JDK 17 ou superior para compilar e executar a aplicação.
+Para compilar e executar o projeto, é necessário possuir:
 
-## 3. Rodando o projeto
+- JDK 17 ou superior;
+- Maven, caso não utilize o Maven Wrapper incluído no projeto;
+- Uma IDE compatível com Java, como IntelliJ IDEA, ou outro ambiente de desenvolvimento Java.
 
-Para rodar o projeto, clique no botão "Run" no IntelliJ (talvez você precise escolher uma opção na lista do lado esquerdo do botão).
+## 3. Executando o projeto
 
-Você também pode abrir um terminal na raiz do projeto e executar um dos comandos abaixo.
+Para executar a aplicação, abra o projeto no IntelliJ IDEA e utilize a opção Run.
 
-No Windows:
+Também é possível executar pelo terminal, na raiz do projeto.
 
-```bash
- mvnw.cmd javafx:run
-```
-
-No Linux/macOS:
+**Windows:**
 
 ```bash
- ./mvnw javafx:run
+mvnw.cmd javafx:run
 ```
 
-Ao iniciar, você verá uma tela como abaixo, onde são desenhados vários polígonos a partir de uma lista de pontos (coordenadas x,y), definidas no atributo `pontosPoligonos` da classe  [PoligonosApp](src/main/java/com/example/PoligonosApp.java).
+**Linux/macOS:**
 
-## 4. Tarefas a serem implementadas
+```bash
+./mvnw javafx:run
+```
 
-Sua tarefa principal é implementar as funções para:
+A aplicação apresenta diferentes polígonos desenhados a partir de listas de pontos, definidos pelas coordenadas X e Y na classe `PoligonosApp`.
 
-- calcular o perímetro (soma da distância entre todos os pontos) de um polígono;
-- indicar qual o tipo de cada polígono (quadrilátero, triângulo, pentágono, etc).
+## 4. Funcionalidades implementadas
 
-![Tela inicial](screenshot.jpg)
+O projeto apresenta as seguintes funcionalidades:
 
-Por fim, você deve analisar o método `start` da classe [PoligonosApp](src/main/java/com/example/PoligonosApp.java), verificar que recursos de programação funcional podem ser usados nele e fazer as devidas alterações. O que poderia ser melhorado no código de tal método? Faça tais alterações.
+- Desenho de diferentes polígonos utilizando JavaFX;
+- Cálculo do perímetro de cada polígono;
+- Identificação do tipo de cada polígono de acordo com sua quantidade de lados;
+- Exibição da quantidade de lados de cada polígono;
+- Apresentação individual do perímetro correspondente a cada polígono.
 
-## 5. Testando sua implementação das funções
+### Informações individuais
 
-Para confirmar que você implementou todas as tarefas e fez como deveria, execute os testes por meio do seu IDE. No IntelliJ, por exemplo, você pode clicar com o botão direito no nome do projeto na barra lateral esquerda e escolher "Run All Tests".
+Para cada polígono, a aplicação apresenta:
 
-Ou faça isso pelo terminal, executando um dos comandos abaixo.
+- Sua identificação;
+- Seu tipo, como triângulo, quadrilátero, pentágono ou hexágono;
+- Sua quantidade de lados;
+- Seu perímetro calculado.
 
-No Windows:
+As informações são organizadas individualmente, facilitando a associação entre o desenho e seus respectivos dados.
+
+## 5. Utilização de Stream.flatMap
+
+O principal objetivo técnico do projeto é utilizar `Stream.flatMap` para processar os pontos de vários polígonos.
+
+O cálculo dos perímetros utiliza uma lista de polígonos, em que cada polígono possui sua própria lista de pontos.
+
+Para calcular o perímetro, o programa percorre os pontos de cada polígono, identifica o próximo ponto e calcula a distância entre eles.
+
+O `flatMap` é utilizado para transformar cada índice em um fluxo contendo a distância entre dois pontos consecutivos. Posteriormente, `mapToDouble` e `sum()` são utilizados para obter o perímetro total de cada polígono.
+
+Também é realizado o fechamento do polígono, conectando o último ponto ao primeiro, garantindo que todos os lados sejam considerados no cálculo.
+
+## 6. Testando a implementação
+
+Para confirmar o funcionamento das funcionalidades, execute os testes automatizados por meio da IDE.
+
+No IntelliJ IDEA, por exemplo, é possível clicar com o botão direito no projeto e selecionar **Run All Tests**.
+
+Também é possível executar os testes pelo terminal.
+
+**Windows:**
+
 ```bash
 mvnw.cmd test
 ```
 
-No Linux/macOS:
+**Linux/macOS:**
+
 ```bash
 ./mvnw test
 ```
 
-Se não aparecer nenhum erro nem mensagem em vermelho, seu código tá pronto.
+Os testes verificam:
 
-## 6. Detalhes sobre a modelagem do projeto
+- Os valores dos perímetros calculados;
+- A identificação dos tipos dos polígonos;
+- A imutabilidade das listas retornadas pelos métodos.
 
-Observe que estamos definindo uma lista de pontos de cada polígono no atributo `pontosPoligonos` da classe mencionada. Mas o polígono em si é representado pela classe `Polygon` do pacote `javafx.scene.shape` da biblioteca OpenJFX.
-Tal classe não possui implementação das operações de cálculo de perímetro e identificação do tipo de um polígono. Assim, nós temos que implementar tais operações.
+## 7. Detalhes sobre a modelagem do projeto
 
-Em um projeto real, você poderia criar uma classe `Poligono` que estendesse `Polygon` e encapsulasse a implementação dos métodos `perimetro` e `tipo`. 
-Como iríamos então calcular o perímetro e descobrir o tipo de cada polígono individualmente, não precisaríamos de `Stream.flatMap`, apenas de outros métodos de `Stream`, o que tornaria o código mais simples.
+Os pontos de cada polígono são definidos no atributo `listaPontosPoligonos`, na classe `PoligonosApp`.
 
-Encapsulamento é um conceito crucial de orientação a objetos. Apesar de estarmos usando POO e programação funcional, POO não é o foco deste projeto. Aqui, queremos treinar o uso de `Stream.flatMap` para processar uma lista de pontos de vários polígonos e por isso não iremos encapsular os métodos indicados em uma nova classe.
+O desenho dos polígonos é realizado utilizando a classe `Polygon`, pertencente ao pacote `javafx.scene.shape` da biblioteca OpenJFX.
 
-Mas de qualquer maneira, você poderia simplesmente ter recebido os dados como do atributo `pontosPoligonos` de outro método ou API (que representasse qualquer outra coisa que não um objeto gráfico como um polígono) e precisasse processar esses dados com `Stream.flatMap`. Aqui usei os pontos de polígonos como fonte de dados pois é fácil de visualizar e entender.
+Essa classe não possui implementação própria para calcular perímetros ou identificar o tipo de um polígono. Por isso, essas operações são implementadas na aplicação.
+
+Em um projeto real, seria possível criar uma classe `Poligono` que estendesse `Polygon` e encapsulasse os métodos de cálculo de perímetro e identificação do tipo.
+
+Nesse cenário, cada objeto poderia realizar suas próprias operações, tornando desnecessário o uso de `Stream.flatMap` para processar os pontos de vários polígonos.
+
+Entretanto, como o objetivo deste projeto é praticar o uso de `Stream.flatMap`, optou-se por manter os pontos organizados em listas e realizar o processamento utilizando a API de Streams do Java.
